@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Apply Leave</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Apply Leave</h1>
+
+    <form th:action="@{/leaves/save}"
+          th:object="${leave}" method="post">
+
+        <label>Employee ID:</label>
+        <input type="number" th:field="*{employeeId}" required>
+
+        <label>Leave Type:</label>
+        <select th:field="*{leaveType}" required>
+            <option value="">Select Leave Type</option>
+            <option value="Casual Leave">Casual Leave</option>
+            <option value="Sick Leave">Sick Leave</option>
+            <option value="Personal Leave">Personal Leave</option>
+        </select>
+
+        <label>Start Date:</label>
+        <input type="date" th:field="*{startDate}" required>
+
+        <label>End Date:</label>
+        <input type="date" th:field="*{endDate}" required>
+
+        <label>Status:</label>
+        <select th:field="*{status}" required>
+            <option value="">Select Status</option>
+            <option value="Pending">Pending</option>
+            <option value="Approved">Approved</option>
+            <option value="Rejected">Rejected</option>
+        </select>
+
+        <button type="submit" class="btn">Submit Leave</button>
+
+    </form>
+
+    <br>
+    <a href="/leaves">Back to Leaves</a>
+
+</div>
+
+</body>
+</html>

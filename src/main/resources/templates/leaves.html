@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Leave Management</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Employee Management System</h1>
+    <h2>Leave Details</h2>
+    <a href="/dashboard" class="btn">
+        🏠 Dashboard
+    </a>
+
+    <a href="/leaves/add" class="btn">+ Apply Leave</a>
+    <a href="/employees" class="btn">Back to Employees</a>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Leave ID</th>
+            <th>Employee ID</th>
+            <th>Leave Type</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="leave : ${leaves}">
+            <td th:text="${leave.leaveId}"></td>
+            <td th:text="${leave.employeeId}"></td>
+            <td th:text="${leave.leaveType}"></td>
+            <td th:text="${leave.startDate}"></td>
+            <td th:text="${leave.endDate}"></td>
+            <td th:text="${leave.status}"></td>
+            <td>
+                <form th:action="@{/leaves/delete/{id}(id=${leave.leaveId})}"
+                      method="post"
+                      onsubmit="return confirm('Are you sure you want to delete?')">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

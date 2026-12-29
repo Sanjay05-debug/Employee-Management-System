@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Department Management</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Department Management</h1>
+
+    <h2>Department Details</h2>
+    <a href="/dashboard" class="btn">
+        🏠 Dashboard
+    </a>
+
+    <a href="/departments/add" class="btn">
+        + Add Department
+    </a>
+
+    <a href="/employees" class="btn">
+        Back to Employees
+    </a>
+
+
+    <table>
+        <thead>
+        <tr>
+            <th>Department ID</th>
+            <th>Department Name</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="dept : ${departments}">
+
+            <td th:text="${dept.departmentId}"></td>
+
+            <td th:text="${dept.departmentName}"></td>
+
+            <td>
+                <form th:action="@{/departments/delete/{id}(id=${dept.departmentId})}"
+                      method="post"
+                      onsubmit="return confirm('Delete this department?')">
+
+                    <button type="submit">Delete</button>
+
+                </form>
+            </td>
+
+        </tr>
+        </tbody>
+    </table>
+    <br>
+
+
+
+
+
+</div>
+
+</body>
+</html>

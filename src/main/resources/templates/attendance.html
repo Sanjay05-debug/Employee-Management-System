@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Attendance Management</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Employee Management System</h1>
+    <h2>Attendance Details</h2>
+    <a href="/dashboard" class="btn">
+        🏠 Dashboard
+    </a>
+
+    <a href="/attendance/add" class="btn">+ Add Attendance</a>
+    <a href="/employees" class="btn">Back to Employees</a>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Attendance ID</th>
+            <th>Employee ID</th>
+            <th>Attendance Date</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="att : ${attendance}">
+            <td th:text="${att.attendanceId}"></td>
+            <td th:text="${att.employeeId}"></td>
+            <td th:text="${att.attendanceDate}"></td>
+            <td th:text="${att.status}"></td>
+            <td>
+                <form th:action="@{/attendance/delete/{id}(id=${att.attendanceId})}"
+                      method="post"
+                      onsubmit="return confirm('Are you sure you want to delete?')">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

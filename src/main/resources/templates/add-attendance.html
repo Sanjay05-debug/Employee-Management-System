@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Attendance</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Add Attendance</h1>
+
+    <form th:action="@{/attendance/save}"
+          th:object="${attendance}" method="post">
+
+        <label>Employee ID:</label>
+        <input type="number" th:field="*{employeeId}" required>
+
+        <label>Attendance Date:</label>
+        <input type="date" th:field="*{attendanceDate}" required>
+
+        <label>Status:</label>
+        <select th:field="*{status}" required>
+            <option value="">Select Status</option>
+            <option value="Present">Present</option>
+            <option value="Absent">Absent</option>
+            <option value="Leave">Leave</option>
+        </select>
+
+        <button type="submit" class="btn">Save Attendance</button>
+
+    </form>
+
+    <br>
+    <a href="/attendance">Back to Attendance</a>
+
+</div>
+
+</body>
+</html>
